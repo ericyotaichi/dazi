@@ -1,0 +1,35 @@
+<v-dialog v-model="dialog" max-width="500px">
+  <v-card>
+    <v-card-title>
+      <span class="headline">新增通訊錄群組</span>
+    </v-card-title>
+
+    <v-card-text>
+      <v-container>
+        <v-form ref="create_form" v-model="create_valid" lazy-validation>
+          <v-row>
+            <v-col cols="12" md="12">
+              <v-text-field
+                v-model="Title"
+                name="Title"
+                label="群組名稱"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-container>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2" text @click="Close">
+        取消
+      </v-btn>
+      <v-btn color="blue-grey darken-2 white--text" @click="CreateGroup">
+        新增
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

@@ -1,0 +1,167 @@
+<div id="SendSms" class="flex-1 w-full ">
+  <TWIDDialog :dialog="dialog" @close-action="dialog = false" />
+  <div>
+    <h2
+      class="flex items-center pb-3 text-xl font-medium tracking-widest text-blue-500 border-b border-gray-200 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        edit
+      </span>
+      修改會員資料
+    </h2>
+  </div>
+
+  <div class="py-3">
+    <div class="flex items-center ">
+      <h4 class="text-sm font-medium tracking-widest">1.帳號驗證狀態</h4>
+    </div>
+    <div class="w-full px-6 py-6 my-2 bg-gray-100 rounded-md card">
+      <div>
+        <label class="block text-sm"
+          >*MID身份驗證狀態：<span :class="validate_color"
+            >{{validate_status}}</span
+          ></label
+        >
+        <p
+          v-if="validate_status =='尚未完成驗證'"
+          class="mb-4 text-xs text-red-600"
+        >
+          您需要通過身份驗證後才能開始發送簡訊
+        </p>
+        <button
+          v-if="validate_status =='尚未完成驗證，您需要通過身份驗證後才能開始發送簡訊。需要協助請來電客服05-2342888 或連結下方的大力科技官方LINE'"
+          @click="dialog=true"
+          class="px-4 py-2 text-white bg-blue-500 rounded-lg"
+        >
+          執行 MID 身份驗證
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-3">
+    <div class="flex items-center justify-between">
+      <h4 class="text-sm font-medium tracking-widest">1.會員基本資料</h4>
+    </div>
+    <div class="w-full px-6 py-6 my-2 bg-gray-100 rounded-md card">
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">*會員姓名</label>
+        <input
+          v-model="user_data.name"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="name"
+          placeholder="請輸入中文姓名"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">*會員電話(登入帳號)</label>
+        <input
+          v-model="user_data.phone"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="phone"
+          placeholder="請輸入電話號碼"
+          readonly
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">居住國家</label>
+        <input
+          v-model="user_data.country"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="country"
+          placeholder="請輸入居住國家"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">居住城市</label>
+        <input
+          v-model="user_data.city"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="city"
+          placeholder="請輸入居住城市"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">詳細地址</label>
+        <input
+          v-model="user_data.address"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="address"
+          placeholder="請輸入居住詳細地址"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">電子信箱</label>
+        <input
+          v-model="user_data.email"
+          class="w-full px-3 py-2 rounded-md"
+          type="email"
+          name="email"
+          placeholder="請輸入電子信箱"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="py-3">
+    <div class="flex items-center justify-between">
+      <h4 class="text-sm font-medium tracking-widest">2.發票開立資料</h4>
+    </div>
+    <div class="w-full px-6 py-6 my-2 bg-gray-100 rounded-md card">
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">發票收件地址</label>
+        <input
+          v-model="user_data.send_address"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="address"
+          placeholder="請輸入發票收件地址"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">發票收件人</label>
+        <input
+          v-model="user_data.receiver"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="name"
+          placeholder="請輸入發票收件人"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">發票抬頭</label>
+        <input
+          v-model="user_data.company_name"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="company_name"
+          placeholder="請輸入發票抬頭"
+        />
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm">統一編號</label>
+        <input
+          v-model="user_data.tax_id"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="tax_id"
+          placeholder="請輸入統一編號"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-center my-6">
+    <button
+      @click="UpdateData"
+      class="px-16 py-4 text-white bg-blue-500 rounded-lg"
+    >
+      更新
+    </button>
+  </div>
+</div>

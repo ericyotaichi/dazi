@@ -1,0 +1,59 @@
+<v-dialog v-model="dialog" max-width="800px">
+  <v-card v-if="program != null">
+    <v-card-title>
+      <span class="headline font-weight-bold">{{program.Title}}</span>
+      <v-spacer></v-spacer>
+    </v-card-title>
+
+    <v-card-text>
+      <v-container>
+        <v-row>
+          <v-col cols="12" sm="" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">方案描述</span
+              >{{program.Content}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">方案點數</span
+              >{{program.Point}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">方案價錢</span
+              >{{program.Price}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">是否含稅</span
+              >{{program.includeTax}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">支援付款方式</span
+              ><template v-for="item in program.allowPayment"
+                ><b class="mr-2"
+                  >{{payment_array.filter(payment=>payment.value==item)[0].label}}</b
+                ></template
+              >
+            </p>
+          </v-col>
+        </v-row>
+      </v-container>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2 white--text" @click="Close">
+        關閉
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

@@ -1,0 +1,32 @@
+<div id="MemberMenu" class="w-full py-10  lg:w-72 lg:pr-12 lg:py-0">
+  <div
+    class="flex items-center justify-between pb-3 mb-5 border-b border-gray-200 lg:hidden"
+  >
+    <h2
+      class="flex items-center text-xl font-medium tracking-widest text-blue-500 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        list
+      </span>
+      選單
+    </h2>
+  </div>
+  <div v-for="menu in sms_menu_data">
+    <h5
+      class="px-2 py-2 font-semibold text-center text-white bg-blue-500 rounded-md"
+    >
+      {{menu.title}}
+    </h5>
+    <ol class="px-5 py-2 text-sm">
+      <li v-for="item in menu.list">
+        <router-link
+          :to="item.link"
+          :class="{'text-blue-500':item.name==$route.name}"
+          class="block px-2 py-2 font-medium text-gray-600 border-b border-gray-200 cursor-pointer hover:text-blue-500"
+        >
+          {{item.title}}</router-link
+        >
+      </li>
+    </ol>
+  </div>
+</div>

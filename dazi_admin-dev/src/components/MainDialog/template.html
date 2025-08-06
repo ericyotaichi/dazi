@@ -1,0 +1,16 @@
+<div id="MainDialog">
+    <v-dialog v-model="$store.state.main_dialog.status" persistent max-width="290">
+        <v-card>
+            <v-card-title class="headline">
+                訊息
+            </v-card-title>
+            <v-card-text v-html="$store.state.main_dialog.content"></v-card-text>
+            <v-card-actions>
+                <v-spacer></v-spacer>
+                <v-btn color="green darken-1" text @click="Close">
+                    關閉
+                </v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</div>

@@ -1,0 +1,16 @@
+<div
+  id="MainLoading"
+  v-if="$store.state.loading!=0"
+  class="fixed top-0 bottom-0 left-0 right-0 z-50 flex flex-col items-center justify-center "
+>
+  <div
+    class="absolute top-0 bottom-0 left-0 right-0 bg-black  bg-opacity-80"
+  ></div>
+
+  <div class="relative inline-block w-20 h-20 lds-facebook">
+    <div class="absolute inline-block w-4 bg-blue-500 left-2"></div>
+    <div class="absolute inline-block w-4 bg-blue-500 left-8"></div>
+    <div class="absolute inline-block w-4 bg-blue-500 left-14"></div>
+  </div>
+  <p class="relative text-sm text-blue-500">讀取中請稍候</p>
+</div>

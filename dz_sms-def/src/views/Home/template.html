@@ -1,0 +1,33 @@
+<div class="home">
+  <div class="w-full bg-gray-100 top_part_section">
+    <div class="container flex items-stretch max-w-screen-xl mx-auto lg:py-8">
+      <Carousel :carousel_data="carousel_data" />
+      <LoginForm />
+    </div>
+  </div>
+
+  <div class="w-full bg-white middle_part_section">
+    <div
+      class="container flex flex-wrap items-stretch max-w-screen-xl py-2 mx-auto lg:py-8"
+    >
+      <PriceCard />
+    </div>
+  </div>
+
+  <div class="w-full bg-white middle_part_section">
+    <div
+      class="container flex flex-wrap items-stretch max-w-screen-xl py-2 mx-auto lg:py-8"
+    >
+      <APIService />
+    </div>
+  </div>
+
+  <div class="w-full bg-white middle_part_section">
+    <div
+      class="container flex flex-wrap items-stretch max-w-screen-xl py-2 mx-auto lg:py-8"
+    >
+      <NewsList :news_data="news_data" />
+      <Document />
+    </div>
+  </div>
+</div>

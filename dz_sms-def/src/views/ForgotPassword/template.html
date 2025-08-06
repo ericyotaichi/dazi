@@ -1,0 +1,45 @@
+<div id="ForgotPassword w-full">
+
+    <Dialog ref="ConfirmDialog" />
+    <div class=" w-full h-full bg-gray-100 flex flex-col justify-center items-center">
+
+        <h2 class="text-5xl mb-10">忘記密碼</h2>
+        <div :class="{'hidden':!phone_exist}"
+            class=" bg-white text-center sm:max-w-lg max-w-full sm:w-full w-11/12 sm:py-12 py-8 sm:px-14">
+            <p class="text-sm">我們已將驗證碼訊息傳送至您的電話號碼</p>
+            <p class="text-sm">請查收訊息後輸入進行驗證</p>
+            <p class="my-4 text-3xl text-blue-500 font-black">{{phone}}</p>
+            <div class="inline-block text-left mb-5 sm:w-auto w-10/12 ">
+                <label class="block mb-1">驗證碼</label>
+                <input v-model="verify_code"
+                    class="rounded-md border-2 focus:outline-none border-gray-200 focus:border-blue-500 px-3 h-12 sm:w-96 w-full "
+                    type="text" name="verify_code" placeholder="請輸入簡訊驗證碼" />
+            </div>
+            <p class="text-sm" v-if="count_down!='00:00'">沒有收到？等待{{count_down}}後重新發送驗證碼</p>
+            <a @click="ReSend" class="text-sm text-blue-500 block cursor-pointer" v-else>重新發送驗證碼</a>
+            <div class="block">
+                <button @click="GetPassword"
+                    class="focus:outline-none bg-blue-500 text-white px-7 py-2 mt-5 rounded-full">送出驗證</button>
+            </div>
+        </div>
+        <div :class="{'hidden':phone_exist}"
+            class="bg-white text-center sm:max-w-lg max-w-full sm:w-full w-11/12 sm:py-12 py-8 sm:px-14">
+
+            <div class="inline-block text-left mb-5 sm:w-auto w-10/12 ">
+                <label class="block mb-1">請輸入您註冊時的電話號碼</label>
+                <input
+                    class="rounded-md border-2 focus:outline-none border-gray-200 focus:border-blue-500 px-3 h-12 sm:w-96 w-full "
+                    type="text" v-model="phone" name="phone" placeholder="請輸入電話號碼" />
+            </div>
+            <div class="block">
+                <button @click="GetVerifyCode"
+                    class="focus:outline-none bg-blue-500 text-white px-7 py-2 mt-2 rounded-full">取得驗證碼</button>
+            </div>
+        </div>
+        <div class="flex items-center justify-between sm:max-w-lg max-w-full sm:w-full w-11/12 mt-5 text-gray-500">
+            <router-link to="/sign_up">註冊帳號</router-link>
+        </div>
+
+    </div>
+
+</div>

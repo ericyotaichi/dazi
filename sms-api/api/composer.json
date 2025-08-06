@@ -1,0 +1,14 @@
+{
+    "name": "winner/lib",
+    "require": {
+        "respect/validation": "^1.1",
+        "nikic/fast-route": "^1.3",
+        "monolog/monolog": "^1.25",
+        "froala/wysiwyg-editor-php-sdk":"^1.1.1",
+        "swiftmailer/swiftmailer":"^6.0",
+        "phpmailer/phpmailer": "^6.4",
+        "minchao/mitake-php": "^0.3.0",
+        "fall1600/newebpay": "^1.1",
+      "ext-curl": "*"
+    }
+}

@@ -1,0 +1,62 @@
+<div
+  :class="{'flex':dialog,'hidden':!dialog}"
+  class="fixed top-0 bottom-0 left-0 right-0 z-30 items-center justify-center info_dialog"
+>
+  <div
+    class="relative z-30 w-full h-full max-w-full rounded-md dialog_box sm:h-auto sm:max-w-screen-sm"
+  >
+    <div
+      class="flex items-center justify-between px-4 py-4 text-white bg-blue-500 border-b border-gray-200 header rounded-t-md"
+    >
+      <h4>上傳名單</h4>
+      <a class="flex items-center cursor-pointer" @click="dialog = false">
+        <span class="material-icons">
+          close
+        </span>
+      </a>
+    </div>
+
+    <div class="px-6 py-6 text-sm bg-gray-100 rounded-b-md ">
+      <div class="">
+        <p class="mb-2">
+          上傳方式：請先下載<a
+            download
+            :href="`${public_path}phoneNo.txt`"
+            class="text-blue-500"
+            >範例檔案</a
+          >，依照格式編輯好名單後直接上傳。
+        </p>
+        <p>
+          上傳檔案：<span class="text-sm text-gray-500">{{file_name}}</span>
+        </p>
+        <input
+          @change="FileChange"
+          accept=".txt"
+          class="hidden"
+          type="file"
+          ref="myFile"
+        />
+      </div>
+      <div class="w-full mt-10 text-center">
+        <button
+          v-if="file_name=='未上傳檔案'"
+          @click="OpenFileUpload"
+          class="px-6 py-2 text-white transition-all duration-300 ease-in-out bg-green-500 rounded-md hover:bg-green-400"
+        >
+          上傳檔案
+        </button>
+        <button
+          v-else
+          @click="UploadFile"
+          class="px-6 py-2 text-white transition-all duration-300 ease-in-out bg-blue-500 rounded-md hover:bg-blue-400"
+        >
+          送出新增
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="absolute top-0 bottom-0 left-0 right-0 z-20 bg-black bg-opacity-80"
+  ></div>
+</div>

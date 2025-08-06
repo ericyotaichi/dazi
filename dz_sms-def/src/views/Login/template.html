@@ -1,0 +1,47 @@
+<div id="Login w-full">
+  <div
+    class="flex flex-col items-center justify-center w-full h-full bg-gray-100 "
+  >
+    <h2 class="mb-10 text-5xl">登入</h2>
+    <div
+      class="w-11/12 max-w-full py-8 text-center bg-white sm:max-w-lg sm:w-full sm:py-12 sm:px-14"
+    >
+      <div class="inline-block w-10/12 mb-5 text-left sm:w-auto ">
+        <label class="block mb-1">帳號</label>
+        <input
+          v-model="account"
+          class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 sm:w-96 "
+          type="text"
+          name="account"
+          placeholder="請輸入登入用之手機號碼"
+        />
+      </div>
+      <div class="inline-block w-10/12 text-left sm:w-auto">
+        <label class="block mb-1">密碼</label>
+        <input
+          v-model="password"
+          @keyup.enter="Login"
+          class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 sm:w-96"
+          type="password"
+          name="password"
+          placeholder="請輸入密碼"
+        />
+      </div>
+
+      <div class="block">
+        <button
+          @click="Login"
+          class="py-2 mt-12 text-white transition-all duration-300 ease-in-out bg-blue-500 rounded-full hover:bg-blue-400 focus:outline-none px-7"
+        >
+          登入
+        </button>
+      </div>
+    </div>
+    <div
+      class="flex items-center justify-between w-11/12 max-w-full mt-5 text-gray-500 sm:max-w-lg sm:w-full"
+    >
+      <router-link to="/forgot_password">忘記密碼？</router-link>
+      <router-link to="/sign_up">註冊帳號</router-link>
+    </div>
+  </div>
+</div>

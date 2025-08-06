@@ -1,0 +1,65 @@
+<div
+  id="InfoDialog"
+  :class="{'block':dialog.status,'hidden':!dialog.status}"
+  class="fixed top-0 bottom-0 left-0 right-0 z-40 "
+>
+  <div
+    class="absolute z-20 flex flex-col items-center w-11/12 h-auto max-w-full py-10 transform -translate-x-1/2 -translate-y-1/2 bg-white md:w-full md:max-w-3xl top-1/2 left-1/2"
+  >
+    <h2 class="mb-5 text-2xl font-bold">簡訊發送詳細紀錄</h2>
+    <hr class="block w-5/6 border-t border-gray-200 " />
+    <div class="w-full md:w-5/6">
+      <div class="inline-block w-1/2">
+        <p class="w-full mt-5 text-sm font-light">
+          收件電話：
+        </p>
+        <p class="w-full mt-0 text-base font-bold text-blue-500">
+          {{dialog.phone}}
+        </p>
+      </div>
+      <div class="inline-block w-1/2">
+        <p class="w-full mt-2 text-sm font-light">
+          發送時間：
+        </p>
+        <p class="w-full mt-0 text-base font-bold text-blue-500">
+          {{dialog.send_time}}
+        </p>
+      </div>
+      <div class="inline-block w-1/2">
+        <p class="w-full mt-2 text-sm font-light">
+          發送狀態：
+        </p>
+        <p class="w-full mt-0 text-base font-bold text-blue-500">
+          {{dialog.remark}}
+        </p>
+      </div>
+      <div class="inline-block w-1/2">
+        <p class="w-full mt-2 text-sm font-light">
+          使用點數：
+        </p>
+        <p class="w-full mt-0 text-base font-bold text-blue-500">
+          {{dialog.point}}點
+        </p>
+      </div>
+      <div class="inline-block w-full">
+        <p class="w-full mt-2 text-sm font-light">
+          簡訊內容：
+        </p>
+        <p class="w-full mt-0 text-base font-bold" v-html="dialog.content"></p>
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <button
+        @click="Close"
+        class="px-6 py-1 ml-2 font-medium text-white transition-all duration-300 ease-in-out bg-blue-500 border-2 border-blue-500 rounded-full focus:outline-none hover:border-blue-300 hover:bg-blue-300"
+      >
+        關閉
+      </button>
+    </div>
+  </div>
+
+  <div
+    class="absolute top-0 bottom-0 left-0 right-0 z-10 bg-black bg-opacity-50 "
+  ></div>
+</div>

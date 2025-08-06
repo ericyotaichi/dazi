@@ -1,0 +1,57 @@
+<div id="SendSms" class="flex-1 w-full ">
+  <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+    <h2
+      class="flex items-center text-xl font-medium tracking-widest text-blue-500 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        history_toggle_off
+      </span>
+      發票寄送作業
+    </h2>
+  </div>
+  <div class="py-3">
+    <div
+      class="w-full px-6 py-6 my-2 bg-opacity-50 rounded-md shadow-md card bg-gray-50 "
+    >
+      <div class="flex px-3 py-2 text-sm text-blue-500">
+        <p class="w-32 ">購買日期</p>
+        <p class="flex-1 w-60">購買方案</p>
+        <p class="w-20">寄送狀態</p>
+      </div>
+      <ol>
+        <li
+          v-for="(item,item_index) in page_history"
+          :class="{'bg-gray-100':item_index%2==0,'bg-white':item_index%2!=0}"
+          class="flex items-center px-3 py-3 transition-all duration-200 ease-in-out hover:bg-blue-100"
+        >
+          <p class="w-32 px-1 overflow-x-hidden text-sm">{{item.date}}</p>
+          <p class="flex-1 px-1 overflow-x-hidden text-sm w-60">
+            {{$GetTextContent(item.title,40,'..')}}
+          </p>
+          <p class="w-20 px-1 overflow-x-hidden text-sm">
+            {{item.status | status}}
+          </p>
+        </li>
+      </ol>
+      <div class="flex items-center justify-end px-4 pt-6">
+        <div class="flex items-center justify-end ">
+          <p class="mr-4 text-sm text-gray-800">
+            第{{page}}頁，共{{total_page}}頁
+          </p>
+          <button
+            @click="PrevPage"
+            class="px-3 py-2 mr-1 text-xs text-white bg-blue-500 rounded-md"
+          >
+            上一頁
+          </button>
+          <button
+            @click="NextPage"
+            class="px-3 py-2 ml-1 text-xs text-white bg-blue-500 rounded-md"
+          >
+            下一頁
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div id="DownloadCenter">
+    <div class="top_part_section w-full ">
+        <div class="
+          container
+          max-w-screen-xl
+          mx-auto
+          md:py-8
+          py-4
+          xl:px-0
+          md:px-8
+          px-4
+        ">
+            <h2 class="
+            text-blue-500 text-3xl
+            font-medium
+            border-b border-gray-100
+            pb-4
+            w-full
+            mb-4
+          ">
+                教學文件
+            </h2>
+
+            <div class="w-full flex md:flex-row flex-col-reverse">
+
+                <ol class="text-sm text-blue-500">
+                    <li v-for="item in file_data" class="mb-4" :key="item.id">
+                        <a :href="item.link" class="flex items-center" target="_blank"><span class="material-icons">
+                                description
+                            </span>{{item.title}}</a>
+                    </li>
+                </ol>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>

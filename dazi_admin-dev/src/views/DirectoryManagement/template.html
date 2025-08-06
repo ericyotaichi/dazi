@@ -1,0 +1,109 @@
+<div id="MessageHistory">
+  <MemberDialog ref="MemberDialog" @change-member="ChangeMember" />
+  <CreateContactDialog
+    v-if="member_data!=null"
+    ref="CreateContactDialog"
+    @load-data="LoadGroupData"
+    :group_data="group_data"
+    :MemberID="member_data.MemberID"
+  />
+  <EditContactDialog
+    v-if="member_data!=null"
+    ref="EditContactDialog"
+    @load-data="LoadGroupData"
+    :group_data="group_data"
+    :MemberID="member_data.MemberID"
+  />
+  <DeleteContactDialog
+    v-if="member_data!=null"
+    ref="DeleteContactDialog"
+    @load-data="LoadGroupData"
+  />
+  <v-data-table
+    :headers="headers"
+    :footer-props="footer_props"
+    :items="table_data"
+    class="elevation-1"
+    :loading="loading"
+    loading-text="資料讀取中...請稍候"
+  >
+    <template v-slot:top>
+      <v-toolbar flat class="pa-2" style="height: auto">
+        <v-menu v-if="active_group!=-1" offset-y>
+          <template v-slot:activator="{ on, attrs }">
+            <v-btn
+              color="primary"
+              class="font-weight-black text-h6 py-0 px-1"
+              dark
+              text
+              v-bind="attrs"
+              v-on="on"
+            >
+              {{ member_data.Nickname }} - {{ group_title }}
+              <v-icon> mdi-menu-down </v-icon>
+            </v-btn>
+          </template>
+          <v-list>
+            <v-list-item
+              v-for="(item,item_index) in group_data"
+              :key="`group_${item_index}`"
+              link
+              @click="active_group = item.ContactGroupID"
+            >
+              <v-list-item-title>{{item.Title}}</v-list-item-title>
+            </v-list-item>
+          </v-list>
+        </v-menu>
+        <v-divider
+          v-if="member_data!=null"
+          class="mx-4"
+          inset
+          vertical
+        ></v-divider>
+
+        <v-col v-if="active_group!=-1" cols="2">
+          <v-text-field
+            dense
+            v-model="key_word"
+            :hide-details="true"
+            outlined
+            label="搜尋"
+            append-icon="mdi-magnify"
+          >
+          </v-text-field>
+        </v-col>
+        <v-spacer></v-spacer>
+        <v-btn
+          v-if="active_group!=-1"
+          color="success"
+          class="mr-4"
+          dark
+          @click="OpenCreateContactDialog"
+        >
+          新增聯絡人
+        </v-btn>
+        <v-btn color="primary" dark @click="OpenMemberDialog">
+          選擇會員
+        </v-btn>
+      </v-toolbar>
+    </template>
+    <template v-slot:[`item.actions`]="{ item }">
+      <v-icon small class="mr-2" @click="OpenEdit(item)"> mdi-pencil </v-icon>
+      <v-icon small @click="OpenDelete(item)"> mdi-delete </v-icon>
+    </template>
+
+    <template v-slot:no-data>
+      <p class="text-caption mb-0 mt-4">目前沒有資料</p>
+
+      <v-btn
+        color="primary"
+        small
+        dark
+        class="mt-2 mb-4"
+        @click="OpenMemberDialog"
+      >
+        選擇其他會員
+      </v-btn>
+    </template>
+  </v-data-table>
+</div>

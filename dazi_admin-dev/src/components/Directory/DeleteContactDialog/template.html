@@ -1,0 +1,12 @@
+<v-dialog v-model="dialog" max-width="500px">
+  <v-card>
+    <v-card-title class="headline">確定要刪除此聯絡人嗎?</v-card-title>
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2" text @click="Close">取消 </v-btn>
+      <v-btn color="red darken-1 white--text" @click="DeleteContact"
+        >刪除
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

@@ -1,0 +1,150 @@
+<div id="SendSms" class="flex-1 w-full ">
+  <div
+    v-if="dialog"
+    class="fixed top-0 bottom-0 left-0 right-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+  >
+    <div
+      class="absolute z-20 flex flex-col items-center w-11/12 h-auto max-w-full py-20 text-left transform -translate-x-1/2 -translate-y-1/2 bg-white md:w-full md:max-w-lg top-1/2 left-1/2"
+    >
+      <div v-if="loading" class="flex flex-col items-center justify-center ">
+        <h2 class="mb-5 text-2xl font-bold">請稍候</h2>
+        <div
+          class="w-32 h-32 ease-linear border-8 border-t-8 border-gray-200 rounded-full loader"
+        ></div>
+      </div>
+      <div class="flex flex-col items-center w-full" v-else>
+        <h2 class="mb-5 text-2xl font-bold">付款前請確認</h2>
+        <hr class="block w-full max-w-md border-t border-gray-200" />
+        <p class="w-full max-w-md mt-4 font-light">
+          購買方案：{{program_data.filter(program=>program.id ==
+          active_program)[0].title}}
+        </p>
+        <p class="w-full max-w-md mt-2 font-light">
+          方案價格：{{program_data.filter(program=>program.id ==
+          active_program)[0].price | currency}}
+        </p>
+        <p class="w-full max-w-md mt-2 font-light">
+          付款方式：{{payment.filter(pay=>pay.id == active_payment)[0].title}}
+        </p>
+        <p class="w-full max-w-md mt-2 font-light">
+          金流手續費：{{$MoneyFormat(pay_fee)}}
+        </p>
+        <p class="w-full max-w-md mt-2 font-light">
+          付款金額：{{parseInt(program_data.filter(program=>program.id ==
+          active_program)[0].price)+parseInt(pay_fee) | currency}}
+        </p>
+        <div class="mt-5">
+          <button
+            @click="dialog=false"
+            class="px-6 py-2 ml-2 font-medium text-white transition-all duration-300 ease-in-out bg-gray-500 border-2 border-gray-500 rounded-full focus:outline-none hover:border-gray-300 hover:bg-gray-300"
+          >
+            取消
+          </button>
+          <button
+            @click="SendOrder"
+            class="px-6 py-2 ml-2 font-medium text-white transition-all duration-300 ease-in-out bg-blue-500 border-2 border-blue-500 rounded-full focus:outline-none hover:border-blue-300 hover:bg-blue-300"
+          >
+            付款
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2
+      class="flex items-center pb-3 text-xl font-medium tracking-widest text-blue-500 border-b border-gray-200 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        shopping_bag
+      </span>
+      購買點數
+    </h2>
+    <p class="mt-3 text-red-500">50000以上點數，歡迎來電連絡洽詢05-234-2888</p>
+  </div>
+
+  <div class="py-3">
+    <div class="flex items-center justify-between">
+      <h4 class="text-sm font-medium tracking-widest">1.選擇購買方案</h4>
+    </div>
+    <div class="w-full px-6 py-6 my-2 bg-gray-100 rounded-md card">
+      <div class="flex pb-6">
+        <button
+          @click="show_tax_program=false"
+          :class="{'bg-blue-500 text-white':!show_tax_program,'bg-gray-200 text-gray-900':show_tax_program}"
+          class="px-4 py-2 mr-2 rounded-md focus:outline-none"
+        >
+          未稅方案
+        </button>
+        <button
+          @click="show_tax_program=true"
+          :class="{'bg-blue-500 text-white':show_tax_program,'bg-gray-200 text-gray-900':!show_tax_program}"
+          class="px-4 py-2 rounded-md focus:outline-none "
+        >
+          含稅方案
+        </button>
+      </div>
+      <template v-for="item in program_data">
+        <label
+          v-if="item.include_tax == show_tax_program"
+          class="flex items-center justify-between px-4 py-4 mb-3 bg-white rounded-md"
+        >
+          <div class="flex items-center">
+            <input
+              class="mr-2"
+              v-model="active_program"
+              type="radio"
+              name="program"
+              :value="item.id"
+            />
+            <p class="text-blue-500 ">{{item.title}}</p>
+            <span class="ml-2 text-sm text-gray-500">
+              平均每則 {{(item.price / item.points).toFixed(2)}} 元
+            </span>
+          </div>
+          <p class="mt-1 ml-6 font-medium">{{item.price | currency}}元</p>
+        </label>
+      </template>
+    </div>
+  </div>
+
+  <div class="py-3">
+    <div class="flex items-center justify-between">
+      <h4 class="text-sm font-medium tracking-widest">2.選擇付款方式</h4>
+    </div>
+    <div
+      class="w-full px-6 py-6 my-2 bg-gray-100 rounded-md card"
+      v-if="program_data.length >0"
+    >
+      <template v-for="item in payment">
+        <label
+          v-if="program_data.filter(program=>program.id == active_program)[0].payment.indexOf(item.id)!=-1"
+          class="flex items-center justify-between px-4 py-4 mb-3 bg-white rounded-md"
+        >
+          <div class="flex items-center">
+            <input
+              class="mr-2"
+              v-model="active_payment"
+              type="radio"
+              name="payment"
+              :value="item.id"
+            />
+            <p class="text-blue-500 ">{{item.title}}</p>
+            <span class="ml-2 text-sm text-gray-500">
+              手續費 {{item.cost}}
+            </span>
+          </div>
+        </label>
+      </template>
+    </div>
+  </div>
+
+  <div class="flex justify-center my-6">
+    <button
+      @click="CheckValidate"
+      class="px-16 py-4 text-white bg-blue-500 rounded-lg"
+    >
+      購買
+    </button>
+  </div>
+</div>

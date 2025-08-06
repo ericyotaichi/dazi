@@ -1,0 +1,96 @@
+<div id="MessageHistory">
+  <ContentDialog ref="ContentDialog" />
+  <MemberDialog ref="MemberDialog" @change-member="ChangeMember" />
+  <v-data-table
+    :headers="headers"
+    :footer-props="footer_props"
+    :items="table_data"
+    class="elevation-1"
+    :loading="loading"
+    loading-text="資料讀取中...請稍候"
+  >
+    <template v-slot:top>
+      <v-toolbar flat class="pa-2" style="height: auto">
+        <p
+          v-if="member_data!=null"
+          class="font-weight-black text-h6 py-0 my-0 primary--text"
+          text
+        >
+          {{member_data.Nickname}}
+        </p>
+        <v-divider
+          v-if="member_data!=null"
+          class="mx-4"
+          inset
+          vertical
+        ></v-divider>
+        <p class="my-0 text-h6">訊息紀錄</p>
+        <v-spacer></v-spacer>
+        <ExcelExport ref="ExcelExport" :sheet="sheet" :manual="true" />
+        <v-btn
+          v-if="member_data!=null"
+          @click="ExportPhoneNumber"
+          class="mr-4"
+          color="error"
+        >
+          匯出號碼
+        </v-btn>
+        <v-menu
+          ref="menu"
+          v-model="date_menu"
+          :close-on-content-click="false"
+          :return-value.sync="DateBetween"
+          transition="scale-transition"
+          offset-y
+          min-width="auto"
+        >
+          <template v-slot:activator="{ on, attrs }">
+            <v-btn class="mr-4" dark v-bind="attrs" v-on="on">
+              {{DateBetween[0]}} ~ {{DateBetween[1]}}
+            </v-btn>
+          </template>
+          <v-date-picker
+            v-model="DateBetween"
+            range
+            no-title
+            scrollable
+            locale="zh-tw"
+          >
+            <v-spacer></v-spacer>
+            <v-btn text color="primary" @click="date_menu = false">
+              取消
+            </v-btn>
+            <v-btn
+              text
+              color="primary"
+              @click="$refs.menu.save(DateBetween),ChangeDate()"
+            >
+              確定
+            </v-btn>
+          </v-date-picker>
+        </v-menu>
+        <v-btn color="primary" dark @click="OpenMemberDialog">
+          選擇會員
+        </v-btn>
+      </v-toolbar>
+    </template>
+
+    <template v-slot:[`item.Content`]="{ item }">
+      <v-btn color="primary" @click="OpenContent(item)" small>訊息內容</v-btn>
+    </template>
+
+    <template v-slot:no-data>
+      <p class="text-caption mb-0 mt-4">目前沒有資料</p>
+
+      <v-btn
+        color="primary"
+        small
+        dark
+        class="mt-2 mb-4"
+        @click="OpenMemberDialog"
+      >
+        選擇其他會員
+      </v-btn>
+    </template>
+  </v-data-table>
+</div>

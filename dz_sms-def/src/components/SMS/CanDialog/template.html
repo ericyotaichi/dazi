@@ -1,0 +1,51 @@
+<div
+  :class="{'flex':dialog,'hidden':!dialog}"
+  class="fixed top-0 bottom-0 left-0 right-0 z-30 items-center justify-center info_dialog"
+>
+  <div
+    class="relative z-30 w-full h-full max-w-full rounded-md dialog_box sm:h-auto sm:max-w-screen-sm"
+  >
+    <div
+      class="flex items-center justify-between px-4 py-4 text-white bg-blue-500 border-b border-gray-200 header rounded-t-md"
+    >
+      <h4>罐頭訊息</h4>
+      <a class="flex items-center cursor-pointer" @click="Close">
+        <span class="material-icons">
+          close
+        </span>
+      </a>
+    </div>
+
+    <div class="px-6 py-6 text-sm bg-gray-100 rounded-b-md ">
+      <div class="max-h-full overflow-y-auto">
+        <div v-for="(item,item_index) in can_data">
+          <label
+            class="flex items-center w-full px-3 py-3 text-blue-500 bg-white border-b border-gray-200 rounded-sm shadow-sm cursor-pointer"
+          >
+            <input
+              @change="ChooseMessage(item_index)"
+              :value="item_index"
+              type="radio"
+              name="can_message"
+              v-model="active_numbers"
+              class="mr-2"
+            />
+            <p>{{item.title}}</p>
+          </label>
+        </div>
+      </div>
+      <div class="w-full mt-10 text-center">
+        <button
+          @click="AppendMessage"
+          class="px-6 py-2 text-white transition-all duration-300 ease-in-out bg-blue-500 rounded-md hover:bg-blue-400"
+        >
+          確認
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="absolute top-0 bottom-0 left-0 right-0 z-20 bg-black bg-opacity-80"
+  ></div>
+</div>

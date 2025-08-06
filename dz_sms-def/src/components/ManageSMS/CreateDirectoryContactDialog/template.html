@@ -1,0 +1,76 @@
+<div
+  :class="{'flex':dialog,'hidden':!dialog}"
+  class="fixed top-0 bottom-0 left-0 right-0 z-30 items-center justify-center info_dialog"
+>
+  <div
+    class="relative z-30 w-full h-full max-w-full rounded-md dialog_box sm:h-auto sm:max-w-screen-sm"
+  >
+    <div
+      class="flex items-center justify-between px-4 py-4 text-white bg-blue-500 border-b border-gray-200 header rounded-t-md"
+    >
+      <h4>新增聯絡人</h4>
+      <a class="flex items-center cursor-pointer" @click="Open(false)">
+        <span class="material-icons">
+          close
+        </span>
+      </a>
+    </div>
+
+    <div class="px-6 py-6 text-sm bg-white rounded-b-md ">
+      <div>
+        <div class="mb-4">
+          <label class="block mb-2">姓名</label>
+          <input
+            v-model="name"
+            class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 "
+            type="text"
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block mb-2">群組</label>
+          <select
+            v-model="group"
+            class="w-full h-12 px-3 border-2 border-gray-200 rounded-md appearance-none focus:outline-none focus:border-blue-500 "
+          >
+            <option v-for="item in group_list" :value="item.id"
+              >{{item.group_title}}</option
+            >
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="block mb-2">電話</label>
+          <input
+            v-model="phone"
+            class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 "
+            type="text"
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block mb-2">備註</label>
+          <input
+            v-model="remark"
+            class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 "
+            type="text"
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block mb-2">生日</label>
+          <DatePicker v-model="birthday" class="" />
+        </div>
+      </div>
+
+      <div class="w-full mt-10 text-center">
+        <button
+          @click="CreateDirectoryData"
+          class="px-6 py-2 text-white transition-all duration-300 ease-in-out bg-blue-500 rounded-md hover:bg-blue-400"
+        >
+          新增
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="absolute top-0 bottom-0 left-0 right-0 z-20 bg-black bg-opacity-80"
+  ></div>
+</div>

@@ -1,0 +1,103 @@
+<v-dialog v-model="dialog" max-width="800px">
+  <v-card v-if="member != null">
+    <v-card-title>
+      <span class="headline font-weight-bold"
+        >{{member.Nickname}}
+        <v-chip class="ma-2" :color="StatusColorFilter(member.Status)">
+          {{member.Status | status}}
+        </v-chip></span
+      >
+      <v-spacer></v-spacer>
+    </v-card-title>
+
+    <v-card-text>
+      <v-container>
+        <v-row>
+          <v-col cols="12" sm="" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">建立時間</span
+              >{{member.NewTime}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">更新時間</span
+              >{{member.NewTime}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">會員編號</span
+              >{{member.MemberID}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">會員名稱</span
+              >{{member.Nickname}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary"
+                >客戶帳號 / 電話</span
+              >{{member.Account}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">電子信箱</span
+              >{{member.Email}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">聯絡地址</span
+              >{{member.Country}},{{member.City}},{{member.Address}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">點數不足通知</span
+              >{{member.PointAlert | PointAlert}}
+            </p>
+          </v-col>
+        </v-row>
+        <v-divider class="my-5"></v-divider>
+        <v-row>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">發票抬頭</span
+              >{{member.CompanyName}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">統一編號</span
+              >{{member.TaxID}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">發票寄送地址</span
+              >{{member.SendAddress}}
+            </p>
+          </v-col>
+        </v-row>
+      </v-container>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2 white--text" @click="Close">
+        關閉
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

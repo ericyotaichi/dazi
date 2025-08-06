@@ -1,0 +1,43 @@
+<div id="Users">
+  <CreateDialog ref="CreateDialog" @load-data="LoadData" />
+  <EditDialog ref="EditDialog" @load-data="LoadData" />
+  <DeleteDialog ref="DeleteDialog" @load-data="LoadData" />
+
+  <v-data-table
+    :headers=" headers"
+    :footer-props="footer_props"
+    :items="user_data"
+    class="elevation-1"
+    :loading="loading"
+    loading-text="資料讀取中...請稍候"
+  >
+    <template v-slot:top>
+      <v-toolbar flat class="pa-2">
+        <v-spacer></v-spacer>
+        <v-btn color="primary" dark class="mb-2" @click="OpenCreate">
+          新增管理員
+        </v-btn>
+      </v-toolbar>
+    </template>
+    <template v-slot:[`item.Status`]="{ item }">
+      <v-select
+        v-model="item.Status"
+        dense
+        :hide-details="true"
+        item-text="label"
+        item-value="value"
+        :items="status_array"
+        width="100px"
+        @change="UpdateStatus(item)"
+      >
+      </v-select>
+    </template>
+    <template v-slot:[`item.actions`]="{ item }">
+      <v-icon small class="mr-2" @click="OpenEdit(item)"> mdi-pencil </v-icon>
+      <v-icon small @click="OpenDelete(item)"> mdi-delete </v-icon>
+    </template>
+    <template v-slot:no-data>
+      <p class="text-caption mb-0">目前沒有資料</p>
+    </template>
+  </v-data-table>
+</div>

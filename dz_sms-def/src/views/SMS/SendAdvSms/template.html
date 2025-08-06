@@ -1,0 +1,86 @@
+<div id="SendSms" class="flex-1 w-full ">
+  <div>
+    <h2
+      class="flex items-center pb-3 text-xl font-medium tracking-widest text-blue-500 border-b border-gray-200 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        email
+      </span>
+      進階參數簡訊發送
+    </h2>
+  </div>
+  <template v-if="user_data.MessageAttrStatus == 'Y'">
+    <MessageInputCard v-model="message_content" :info="content_info" />
+
+    <FileInputCard
+      v-model="send_file"
+      title="3.上傳參數檔案"
+      :info="file_upload_info"
+    />
+
+    <div class="py-3">
+      <div class="flex items-center justify-between">
+        <h4 class="text-sm font-medium tracking-widest">4.設定發送時間</h4>
+      </div>
+      <div class="w-full px-6 py-6 my-2 bg-gray-200 rounded-md card">
+        <div class="mb-2">
+          <label
+            ><input
+              v-model="send_type"
+              value="now"
+              type="radio"
+              class="mr-2"
+              name="send_time"
+            />立即發送</label
+          >
+        </div>
+        <div>
+          <label
+            ><input
+              v-model="send_type"
+              value="reservation"
+              type="radio"
+              class="mr-2"
+              name="send_time"
+            />預約發送</label
+          >
+          <DatePicker v-model="send_date" ref="DatePicker" class="mx-2" />
+          <TimePicker v-model="send_time" />
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center my-6">
+      <button
+        @click="ValidateData"
+        class="px-16 py-4 text-white bg-blue-500 rounded-lg"
+      >
+        發送
+      </button>
+    </div>
+
+    <WarningCard />
+  </template>
+  <template v-if="user_data.MessageAttrStatus == 'N'">
+    <div class="py-3">
+      <p>
+        只要Excel檔案就能讓系統自動依照表格清單內的資訊自動替換簡訊內容並自動寄出！發送大量內容格式相同的訊息再也不用花時間重複寄送簡訊，交給我們幫您處理吧！
+      </p>
+      <div class="w-full px-6 py-6 my-2 bg-gray-200 rounded-md card">
+        <img class="rounded" src="/img/ADVMS.jpg" />
+      </div>
+      <p>
+        目前進階參數簡訊服務開放會員以申請的方式進行人工審核發送，有此需求的會員請點擊下方按鈕與我們聯絡。
+      </p>
+    </div>
+
+    <div class="flex justify-center my-6">
+      <button
+        @click="SendAdvOrder"
+        class="px-16 py-4 text-white bg-blue-500 rounded-lg"
+      >
+        申請進階參數簡訊服務
+      </button>
+    </div>
+  </template>
+</div>

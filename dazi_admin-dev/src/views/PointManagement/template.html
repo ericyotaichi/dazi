@@ -1,0 +1,92 @@
+<div id="PointManagement">
+  <MemberDialog ref="MemberDialog" @change-member="ChangeMember" />
+  <CreateDialog
+    v-if="member_data!=null"
+    ref="CreateDialog"
+    @load-data="LoadData"
+    :MemberID="member_data.MemberID"
+  />
+  <DeleteDialog
+    v-if="member_data!=null"
+    ref="DeleteDialog"
+    @load-data="LoadData"
+    :MemberID="member_data.MemberID"
+  />
+  <v-data-table
+    :headers="headers"
+    :footer-props="footer_props"
+    :items="point_record"
+    class="elevation-1"
+    :loading="loading"
+    loading-text="資料讀取中...請稍候"
+  >
+    <template v-slot:top>
+      <v-toolbar flat class="pa-2" style="height: auto">
+        <p
+          v-if="member_data!=null"
+          class="primary--text font-weight-black text-h6 py-0 px-1 my-0"
+        >
+          {{ member_data.Nickname }}
+        </p>
+        <v-divider
+          v-if="member_data!=null"
+          class="mx-4"
+          inset
+          vertical
+        ></v-divider>
+        <p
+          v-if="member_data!=null"
+          class="font-weight-black text-h8 py-0 px-1 my-0"
+        >
+          剩餘：{{ point_balance }}點
+        </p>
+        <v-spacer></v-spacer>
+        <v-btn
+          v-if="member_data!=null"
+          color="success"
+          dark
+          class=" mr-2"
+          @click="OpenCreateDialog"
+        >
+          新增點數
+        </v-btn>
+        <v-btn
+          v-if="member_data!=null"
+          color="error"
+          dark
+          class=" mr-6"
+          @click="OpenDeleteDialog"
+        >
+          點數扣點
+        </v-btn>
+        <v-btn color="primary" dark @click="OpenMemberDialog">
+          選擇會員
+        </v-btn>
+      </v-toolbar>
+    </template>
+    <template v-slot:[`item.MemberID`]="{ item }">
+      {{member_data.Nickname}}
+    </template>
+
+    <template v-slot:[`item.Points`]="{ item }">
+      {{$MoneyFormat(item.Points)}}
+    </template>
+    <template v-slot:[`item.Type`]="{ item }">
+      {{item.Type | status}}
+    </template>
+
+    <template v-slot:no-data>
+      <p class="text-caption mb-0 mt-4">目前沒有資料</p>
+
+      <v-btn
+        color="primary"
+        small
+        dark
+        class="mt-2 mb-4"
+        @click="OpenMemberDialog"
+      >
+        選擇其他會員
+      </v-btn>
+    </template>
+  </v-data-table>
+</div>

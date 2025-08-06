@@ -1,0 +1,62 @@
+<div id="Programs">
+  <div class="w-full top_part_section ">
+    <div
+      class="container max-w-screen-xl px-4 py-4 mx-auto  md:py-8 xl:px-0 md:px-8"
+    >
+      <h2
+        class="w-full pb-4 mb-4 text-3xl font-medium text-blue-500 border-b border-gray-100 "
+      >
+        計費方式
+      </h2>
+
+      <div class="flex flex-col-reverse w-full md:flex-row">
+        <table
+          class="max-w-full mx-auto text-sm text-center border border-collapse border-blue-500 table-auto w-80 md:mx-0"
+        >
+          <thead>
+            <tr class="font-normal text-white bg-blue-500">
+              <th class="border border-blue-500 ">單價(每則)</th>
+              <th class="border border-blue-500 ">金額(未稅)</th>
+              <th class="border border-blue-500 ">點數</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="(item,item_index) in points_data"
+              :class="{'bg-blue-100':item_index%2==0}"
+            >
+              <td class="py-1 text-lg font-bold text-blue-500 ">
+                {{CountCost(item)}}<span class="ml-1 text-sm">元</span>
+              </td>
+              <td class="py-1 font-bold text-red-600 ">
+                ${{item.price | formatPrice }}
+              </td>
+              <td class="py-1 font-bold ">{{item.points | formatPrice}}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="flex-1 w-full text-sm lg:pl-16 md:pl-10">
+          <p class="mb-4">親愛的用戶您好，預設基本價格級距如表中顯示。</p>
+
+          <p class="mb-4">
+            收費標準為簡訊送達手機端才計費，若因各種因素簡訊無法順利送達指定的號碼，系統將會自動進行退費。
+          </p>
+
+          <p class="mb-4">
+            寄送至不同國家的費用將會有所不同，詳情請於登入後至「簡訊發送」功能中查看說明。
+          </p>
+
+          <p class="mb-4">
+            預設價格級距表僅供參考！個人化價格級距表請以帳號密碼登入後，於「購買儲值」功能中顯示價錢為主。
+          </p>
+
+          <p class="mb-4 text-red-500">
+            50,000 以上點數，歡迎來電連絡洽詢05-234-2888。
+          </p>
+
+          <p class="mb-4">預設價格級距表，本公司保留價格調整的權利</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

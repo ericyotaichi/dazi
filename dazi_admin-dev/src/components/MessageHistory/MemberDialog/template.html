@@ -1,0 +1,53 @@
+<div id="MemberDialog">
+  <v-dialog v-model="dialog" persistent max-width="400">
+    <v-card>
+      <v-card-title class="headline">
+        選擇會員
+      </v-card-title>
+      <v-card-text>
+        <v-text-field
+          dense
+          class="mb-4"
+          v-model="key_word"
+          :hide-details="true"
+          outlined
+          label="搜尋"
+          append-icon="mdi-magnify"
+        >
+        </v-text-field>
+        <v-select
+          dense
+          class="mb-4"
+          :hide-details="true"
+          v-model="active_status"
+          :items="status_array"
+          item-text="label"
+          item-value="value"
+          label="會員狀態"
+          outlined
+        >
+        </v-select>
+        <v-divider></v-divider>
+
+        <v-select
+          dense
+          class="mt-4"
+          :hide-details="true"
+          v-model="active_member"
+          :items="filter_member_data"
+          item-text="Nickname"
+          item-value="MemberID"
+          label="會員"
+          outlined
+        >
+        </v-select>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn color="green darken-1" text @click="Submit">
+          確定
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</div>

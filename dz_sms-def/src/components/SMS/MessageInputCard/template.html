@@ -1,0 +1,66 @@
+<div class="py-3">
+  <InfoDialog ref="InfoDialog" />
+  <CanDialog ref="CanDialog" v-on:append-message="AppendMessage" />
+  <div class="flex items-center justify-between">
+    <h4 class="text-sm font-medium tracking-widest">2.輸入簡訊內容</h4>
+    <a
+      @click="OpenInfoDialog(message_info)"
+      class="flex items-center text-sm text-gray-700 transition-all duration-300 ease-in-out cursor-pointer hover:text-blue-500"
+    >
+      <span class="mr-1 text-lg material-icons">
+        info
+      </span>
+      注意事項
+    </a>
+  </div>
+  <div class="w-full px-6 py-6 my-2 bg-gray-200 rounded-md card">
+    <ol
+      class="flex items-center justify-center w-full text-sm bg-blue-500 rounded-md"
+    >
+      <li
+        @click="SaveContent"
+        class="w-1/4 py-3 tracking-widest text-center text-white transition-all duration-300 ease-in-out rounded-md cursor-pointer hover:bg-blue-400 "
+      >
+        儲存草稿
+      </li>
+      <i class="h-6 border-r border-white"></i>
+      <li
+        @click="LoadContent"
+        class="w-1/4 py-3 tracking-widest text-center text-white transition-all duration-300 ease-in-out rounded-md cursor-pointer hover:bg-blue-400 "
+      >
+        使用草稿
+      </li>
+      <i class="h-6 border-r border-white"></i>
+      <li
+        @click="OpenCanDialog"
+        class="w-1/4 py-3 tracking-widest text-center text-white transition-all duration-300 ease-in-out rounded-md cursor-pointer hover:bg-blue-400 "
+      >
+        罐頭訊息
+      </li>
+      <i class="h-6 border-r border-white"></i>
+      <li
+        @click="ChangeData('')"
+        class="w-1/4 py-3 tracking-widest text-center text-white transition-all duration-300 ease-in-out rounded-md cursor-pointer hover:bg-blue-400 "
+      >
+        清除
+      </li>
+    </ol>
+    <textarea
+      :value="value"
+      @input="ChangeData($event.target.value)"
+      @keyup="CheckContentInfo($event.target.value)"
+      class="w-full h-32 px-3 py-3 mt-4 rounded-md focus:outline-none"
+    ></textarea>
+    <p class="pl-2 mt-2 text-xs">
+      字數：<span class="font-bold text-blue-500"
+        >{{content_info.MessageCount}}</span
+      >，扣點：<span class="font-bold text-blue-500">
+        {{content_info.MessageUnit}}</span
+      >，純英文：<span class="font-bold text-blue-500"
+        >{{content_info.OnlyEnglish | EnglishCheck}}</span
+      >，簡訊類型：<span class="font-bold text-blue-500"
+        >{{content_info.MessageLong | LongMessage}}</span
+      >
+    </p>
+  </div>
+</div>

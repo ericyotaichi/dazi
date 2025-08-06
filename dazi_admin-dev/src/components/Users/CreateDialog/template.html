@@ -1,0 +1,53 @@
+<v-dialog v-model="dialog" max-width="500px">
+  <v-card>
+    <v-card-title>
+      <span class="headline">新增後台帳號</span>
+    </v-card-title>
+
+    <v-card-text>
+      <v-container>
+        <v-form ref="create_form" v-model="create_valid" lazy-validation>
+          <v-row>
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="editedItem.Nickname"
+                name="name"
+                label="使用者姓名"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="editedItem.Account"
+                label="使用者帳號"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-text-field
+                v-model="editedItem.Password"
+                type="password"
+                name="phone"
+                label="使用者密碼"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-container>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2" text @click="Close">
+        取消
+      </v-btn>
+      <v-btn color="blue-grey darken-2 white--text" @click="CreateFormValidate">
+        新增
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

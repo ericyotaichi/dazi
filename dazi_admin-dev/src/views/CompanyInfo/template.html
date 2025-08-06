@@ -1,0 +1,61 @@
+<div id="CompanyInfo">
+  <v-container v-if="page_data!=null">
+    <v-row>
+      <v-col cols="12">
+        <v-divider class="mx-4" inset vertical></v-divider>
+        <div class="header d-flex justify-end align-center">
+          <div class="d-flex align-center">
+            <v-btn @click="CancelEdit" dark class="mr-4">取消</v-btn>
+            <v-btn @click="UpdateData" color="primary">儲存</v-btn>
+          </div>
+        </div>
+      </v-col>
+      <v-col cols="12">
+        <v-card elevation="2" class="pa-8 mb-5 rounded-lg">
+          <p class="mt-0 mb-2">公司介紹</p>
+          <FroalaEditor v-model="page_data.about_content.Content" />
+        </v-card>
+      </v-col>
+      <v-col cols="12">
+        <v-card elevation="2" class="pa-8 mb-5 rounded-lg">
+          <p class="mt-0 mb-2">公司地址</p>
+          <v-text-field
+            v-model="GetFormData('company_address').Content"
+            dense
+            outlined
+          ></v-text-field>
+          <p class="mt-0 mb-2">公司電話</p>
+          <v-text-field
+            v-model="GetFormData('company_phone').Content"
+            dense
+            outlined
+          ></v-text-field>
+          <p class="mt-0 mb-2">公司代表人</p>
+          <v-text-field
+            v-model="GetFormData('company_representative').Content"
+            dense
+            outlined
+          ></v-text-field>
+          <p class="mt-0 mb-2">統一編號</p>
+          <v-text-field
+            v-model="GetFormData('company_number').Content"
+            dense
+            outlined
+          ></v-text-field>
+          <p class="mt-0 mb-2">主要營業項目</p>
+          <v-text-field
+            v-model="GetFormData('company_business_item').Content"
+            dense
+            outlined
+          ></v-text-field>
+          <p class="mt-0 mb-2">公司創立日期</p>
+          <v-text-field
+            v-model="GetFormData('company_date').Content"
+            dense
+            outlined
+          ></v-text-field>
+        </v-card>
+      </v-col>
+    </v-row>
+  </v-container>
+</div>

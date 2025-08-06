@@ -1,0 +1,121 @@
+<div class="py-3">
+  <div class="flex items-center justify-between">
+    <h4 class="text-sm font-medium tracking-widest">3.設定發送週期</h4>
+  </div>
+  <div class="w-full px-6 py-6 my-2 bg-gray-200 rounded-md card">
+    <div class="mb-4">
+      <label
+        ><input
+          v-model="value.send_type"
+          value="cycle_days"
+          type="radio"
+          name="cycle_times"
+          class="mr-2"
+        />每天發送</label
+      >
+      <select
+        :value="value.cycle_days"
+        @input="ChangeData('cycle_days',$event.target.value)"
+        class="px-4 py-2 ml-2 font-medium rounded-md appearance-none focus:outline-none"
+      >
+        <option>
+          不含六日
+        </option>
+        <option>
+          包含六日
+        </option>
+      </select>
+    </div>
+    <div class="mb-4">
+      <label
+        ><input
+          v-model="value.send_type"
+          value="cycle_weeks"
+          type="radio"
+          name="cycle_times"
+          class="mr-2"
+        />每週的</label
+      >
+      <select
+        :value="value.cycle_weeks"
+        @input="ChangeData('cycle_weeks',$event.target.value)"
+        class="px-4 py-2 ml-2 font-medium rounded-md appearance-none focus:outline-none"
+      >
+        <option>星期日</option>
+        <option>星期一</option>
+        <option>星期二</option>
+        <option>星期三</option>
+        <option>星期四</option>
+        <option>星期五</option>
+        <option>星期六</option>
+      </select>
+    </div>
+    <div class="mb-4">
+      <label
+        ><input
+          v-model="value.send_type"
+          value="cycle_months"
+          type="radio"
+          name="cycle_times"
+          class="mr-2"
+        />每月的</label
+      >
+      <select
+        :value="value.cycle_months"
+        @input="ChangeData('cycle_months',$event.target.value)"
+        class="px-4 py-2 ml-2 font-medium rounded-md appearance-none focus:outline-none"
+      >
+        <option v-for="item in 31">
+          <template v-if="item<10">
+            0{{item}}
+          </template>
+          <template v-else>
+            {{item}}
+          </template>
+        </option>
+      </select>
+      <span class="ml-2">號</span>
+    </div>
+    <div>
+      <label
+        ><input
+          v-model="value.send_type"
+          value="cycle_years"
+          type="radio"
+          name="cycle_times"
+          class="mr-2"
+        />每年的</label
+      >
+      <select
+        :value="value.cycle_years_month"
+        @input="ChangeData('cycle_years_month',$event.target.value)"
+        class="px-4 py-2 ml-2 font-medium rounded-md appearance-none focus:outline-none"
+      >
+        <option v-for="item in 12">
+          <template v-if="item<10">
+            0{{item}}
+          </template>
+          <template v-else>
+            {{item}}
+          </template>
+        </option>
+      </select>
+      <span class="ml-2">月</span>
+      <select
+        :value="value.cycle_years_day"
+        @input="ChangeData('cycle_years_day',$event.target.value)"
+        class="px-4 py-2 ml-2 font-medium rounded-md appearance-none focus:outline-none"
+      >
+        <option v-for="item in 31">
+          <template v-if="item<10">
+            0{{item}}
+          </template>
+          <template v-else>
+            {{item}}
+          </template>
+        </option>
+      </select>
+      <span class="ml-2">號</span>
+    </div>
+  </div>
+</div>

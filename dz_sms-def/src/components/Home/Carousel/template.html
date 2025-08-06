@@ -1,0 +1,46 @@
+<div id="HomeCarousel" class="w-full lg:w-2/3 lg:px-7">
+  <div v-if="carousel_data!=null" class="relative w-full select-none ">
+    <a
+      @click="NextCarousel"
+      class="absolute z-20 flex items-center justify-center w-10 h-10 transition-all duration-200 ease-in-out transform -translate-y-1/2 bg-white rounded-full cursor-pointer top-1/2 right-4 bg-opacity-70 hover:scale-125"
+    >
+      <span class="text-blue-500 material-icons">
+        arrow_forward_ios
+      </span>
+    </a>
+
+    <a
+      @click="PrevCarousel"
+      class="absolute z-20 flex items-center justify-center w-10 h-10 transition-all duration-200 ease-in-out transform -translate-y-1/2 bg-white rounded-full cursor-pointer top-1/2 left-4 bg-opacity-70 hover:scale-125"
+    >
+      <span class="text-blue-500 transform rotate-180 material-icons">
+        arrow_forward_ios
+      </span>
+    </a>
+
+    <div
+      class="absolute z-20 transform -translate-x-1/2 bullets_box left-1/2 bottom-3"
+    >
+      <a
+        v-for="(item,item_index) in carousel_data"
+        :key="item.id"
+        :class="{'bg-white':item_index == carousel_active,'bg-gray-500':item_index != carousel_active}"
+        class="inline-block w-2 h-2 mx-1 rounded-full "
+      ></a>
+    </div>
+
+    <a
+      v-for="(item,item_index) in carousel_data"
+      :key="item.id"
+      :class="{'opacity-100 z-10':item_index == carousel_active}"
+      class="absolute z-0 block w-full transition-all duration-500 ease-in-out opacity-0 "
+    >
+      <img :src="$ImageUrl(item.Image)" class="block w-full rounded-md" />
+    </a>
+
+    <img
+      :src="$ImageUrl(carousel_data[0].Image)"
+      class="block w-full opacity-0"
+    />
+  </div>
+</div>

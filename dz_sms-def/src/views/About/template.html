@@ -1,0 +1,81 @@
+<div class="about">
+  <div class="w-full bg-gray-100 top_part_section">
+    <div
+      class="container max-w-screen-xl px-4 py-4 mx-auto  md:py-8 xl:px-0 md:px-8"
+    >
+      <h2
+        class="w-full pb-4 mb-4 text-3xl font-medium text-blue-500 border-b border-white "
+      >
+        公司簡介
+      </h2>
+
+      <div
+        class="flex flex-col justify-between md:flex-row"
+        v-if="page_data!=null"
+      >
+        <div
+          class="w-full px-5 py-5 text-sm bg-white  content_box md:py-10 md:px-10"
+          v-html="page_data.about_content.Content"
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full bg-white top_part_section">
+    <div
+      class="container max-w-screen-xl px-4 py-4 mx-auto  lg:py-8 md:py-8 xl:px-0 md:px-8"
+    >
+      <h2
+        class="w-full pb-4 mb-4 text-3xl font-medium text-blue-500 border-b border-gray-100 "
+      >
+        公司概況
+      </h2>
+
+      <div
+        v-if="page_data!=null"
+        class="w-full py-2 text-sm bg-white content_box"
+      >
+        <p class="flex flex-col mb-4 tracking-widest md:flex-row md:mb-0">
+          <span
+            class="inline-block w-32 pb-1 mr-5 font-bold border-gray-100  md:border-r md:pb-3"
+            >代表人</span
+          >
+          <span class="w-full">
+            {{page_data.company_representative.Content}}
+          </span>
+        </p>
+
+        <p class="flex flex-col mb-4 tracking-widest md:flex-row md:mb-0">
+          <span
+            class="inline-block w-32 pb-1 mr-5 font-bold border-gray-100  md:border-r md:pb-3"
+            >成立日期</span
+          >
+          <span class="w-full">{{page_data.company_date.Content}}</span>
+        </p>
+        <p class="flex flex-col mb-4 tracking-widest md:flex-row md:mb-0">
+          <span
+            class="inline-block w-32 pb-1 mr-5 font-bold border-gray-100  md:border-r md:pb-3"
+            >公司地址</span
+          >
+          <span class="w-full">{{page_data.company_address.Content}}</span>
+        </p>
+        <p class="flex flex-col mb-4 tracking-widest md:flex-row md:mb-0">
+          <span
+            class="inline-block w-32 pb-1 mr-5 font-bold border-gray-100  md:border-r md:pb-3"
+            >統一編號</span
+          >
+          <span class="w-full">{{page_data.company_number.Content}}</span>
+        </p>
+        <p class="flex flex-col mb-4 tracking-widest md:flex-row md:mb-0">
+          <span
+            class="w-32 pb-1 mr-5 font-bold border-gray-100  md:border-r md:pb-3"
+            >主要營業項目</span
+          >
+          <span class="w-full"
+            >{{page_data.company_business_item.Content}}</span
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

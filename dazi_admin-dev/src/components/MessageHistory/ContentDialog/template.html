@@ -1,0 +1,15 @@
+<v-dialog v-model="dialog" max-width="600px">
+  <v-card>
+    <v-card-title class="text-h5">
+      訊息內容
+    </v-card-title>
+    <v-card-text v-html="content"> </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2 white--text" @click="Close">
+        關閉
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

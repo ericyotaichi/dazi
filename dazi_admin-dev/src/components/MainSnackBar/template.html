@@ -1,0 +1,9 @@
+<v-snackbar v-model="$store.state.main_snackbar.status">
+    {{ $store.state.main_snackbar.content }}
+
+    <!-- <template v-slot:action="{ attrs }">
+        <v-btn color="indigo" text v-bind="attrs" @click='$store.commit("SetSnackBar", { status: false, content: "" })'>
+            Close
+        </v-btn>
+    </template> -->
+</v-snackbar>

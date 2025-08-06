@@ -1,0 +1,1 @@
+/usr/bin/php /home/bill80362/sms-api/api/ctl/sendMessage.php &

@@ -1,0 +1,20 @@
+<v-dialog v-model="dialog" max-width="600px">
+  <v-card>
+    <v-card-title class="text-h5">
+      訊息內容
+    </v-card-title>
+    <v-card-text>
+      <p class="primary--text my-0">傳送號碼</p>
+      <div v-html="phone" class="mb-4"></div>
+      <p class="primary--text my-0">訊息內容</p>
+      <div v-html="content"></div>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2 white--text" @click="Close">
+        關閉
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

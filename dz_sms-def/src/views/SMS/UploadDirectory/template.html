@@ -1,0 +1,27 @@
+<div id="SendSms" class="flex-1 w-full ">
+  <div>
+    <h2
+      class="flex items-center pb-3 text-xl font-medium tracking-widest text-blue-500 border-b border-gray-200 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        upload_file
+      </span>
+      上傳聯絡人
+    </h2>
+  </div>
+
+  <FileInputCard
+    v-model="send_file"
+    title="1.上傳聯絡人檔案"
+    :info="file_upload_info"
+  />
+
+  <div class="flex justify-center my-6">
+    <button
+      @click="SendUpload"
+      class="px-16 py-4 text-white bg-blue-500 rounded-lg"
+    >
+      上傳
+    </button>
+  </div>
+</div>

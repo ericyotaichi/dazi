@@ -1,0 +1,110 @@
+<v-dialog v-model="dialog" max-width="500px">
+  <v-card>
+    <v-card-title>
+      <span class="headline">新增方案</span>
+    </v-card-title>
+
+    <v-card-text>
+      <v-container>
+        <v-form ref="create_form" v-model="create_valid" lazy-validation>
+          <v-row>
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="editedItem.Title"
+                name="name"
+                label="方案標題"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="editedItem.Content"
+                label="方案敘述"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="editedItem.Point"
+                label="方案點數"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="6">
+              <v-text-field
+                v-model="editedItem.Price"
+                label="方案價錢"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+
+            <v-col cols="12" md="12">
+              <v-text-field
+                v-model="editedItem.CreditCharge"
+                label="信用卡手續費"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-text-field
+                v-model="editedItem.ATMCharge"
+                label="ATM手續費"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-text-field
+                v-model="editedItem.CVSCharge"
+                label="超商代碼手續費"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+
+            <v-col cols="12" md="12">
+              <v-select
+                :items="tax_array"
+                item-text="label"
+                item-value="value"
+                v-model="editedItem.includeTax"
+                :rules="[rules.required]"
+                label="是否含稅"
+                dense
+              ></v-select>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-select
+                :items="payment_array"
+                item-text="label"
+                item-value="value"
+                multiple
+                chips
+                v-model="editedItem.allowPayment"
+                :rules="[rules.required]"
+                label="支援的付款方式"
+                dense
+              >
+              </v-select>
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-container>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2" text @click="Close">
+        取消
+      </v-btn>
+      <v-btn color="blue-grey darken-2 white--text" @click="CreateFormValidate">
+        新增
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

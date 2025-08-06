@@ -1,0 +1,88 @@
+<v-dialog v-model="dialog" max-width="500px">
+  <v-card>
+    <v-card-title>
+      <span class="headline">修改聯絡人</span>
+    </v-card-title>
+
+    <v-card-text>
+      <v-container>
+        <v-form ref="edit_form" v-model="edit_valid" lazy-validation>
+          <v-row>
+            <v-col cols="12" md="12">
+              <v-select
+                v-model="edit_data.ContactGroupID"
+                :rules="[rules.required]"
+                :items="group_data"
+                item-text="Title"
+                item-value="ContactGroupID"
+                label="通訊錄群組"
+                persistent-hint
+                return-object
+                single-line
+              >
+              </v-select>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-text-field
+                v-model="edit_data.Name"
+                name="Name"
+                label="姓名"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-menu
+                v-model="birthday_menu"
+                :close-on-content-click="false"
+                :nudge-right="40"
+                transition="scale-transition"
+                offset-y
+                min-width="auto"
+              >
+                <template v-slot:activator="{ on, attrs }">
+                  <v-text-field
+                    v-model="edit_data.Birthday"
+                    label="出生日期"
+                    :rules="[rules.required]"
+                    readonly
+                    v-bind="attrs"
+                    v-on="on"
+                  ></v-text-field>
+                </template>
+                <v-date-picker
+                  v-model="edit_data.Birthday"
+                  @input="birthday_menu = false"
+                >
+                </v-date-picker>
+              </v-menu>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-text-field
+                v-model="edit_data.Phone"
+                name="Phone"
+                label="電話"
+                :rules="[rules.required]"
+              >
+              </v-text-field>
+            </v-col>
+            <v-col cols="12" md="12">
+              <v-text-field v-model="edit_data.Mark" name="Mark" label="備註">
+              </v-text-field>
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-container>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2" text @click="Close">
+        取消
+      </v-btn>
+      <v-btn color="blue-grey darken-2 white--text" @click="UpdateContact">
+        更新
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

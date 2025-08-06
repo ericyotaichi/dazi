@@ -1,0 +1,113 @@
+<v-dialog v-model="dialog" max-width="800px">
+  <v-card v-if="order.MemberID!=''">
+    <v-card-title>
+      <span class="headline font-weight-bold"
+        >#{{order.ProductOrderID}} - {{account.Nickname}}
+        <v-chip class="ma-2" :color="StatusColorFilter(order.Status)">
+          {{order.Status | status}}
+        </v-chip></span
+      >
+      <v-spacer></v-spacer>
+    </v-card-title>
+
+    <v-card-text>
+      <v-container>
+        <v-subheader>
+          訂單資訊
+        </v-subheader>
+        <v-divider class="mb-5"></v-divider>
+        <v-row>
+          <v-col cols="12" sm="" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">建立時間</span
+              >{{order.NewTime}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">更新時間</span
+              >{{order.NewTime}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">購買方案</span
+              >{{order.ProductTitle}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">是否含稅？</span
+              >{{order.includeTax}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">獲得點數</span
+              >{{$MoneyFormat(order.Point)}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">消費金額</span
+              >{{$MoneyFormat(order.Price)}}
+            </p>
+          </v-col>
+
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">付款方式</span
+              >{{order.Payment | payment}}
+            </p>
+          </v-col>
+        </v-row>
+        <v-subheader class="mt-5">
+          藍新資訊
+        </v-subheader>
+        <v-divider class="mb-5"></v-divider>
+        <v-row>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">狀態</span
+              >{{order.ECRtnMsg}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">交易編號</span
+              >{{order.ECTradeNo}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">付款時間</span
+              >{{order.ECPaymentDate}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">付款金額</span
+              >{{$MoneyFormat(order.ECAmount)}}
+            </p>
+          </v-col>
+          <v-col cols="12" sm="6" md="6">
+            <p class="my-0 font-weight-bold">
+              <span class="caption d-block text--secondary">交易手續費</span
+              >{{$MoneyFormat(order.ECChargeFee)}}
+            </p>
+          </v-col>
+        </v-row>
+      </v-container>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer></v-spacer>
+      <v-btn color="blue-grey darken-2 white--text" @click="Close">
+        關閉
+      </v-btn>
+    </v-card-actions>
+  </v-card>
+</v-dialog>

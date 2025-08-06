@@ -1,0 +1,61 @@
+<div id="SendSms" class="flex-1 w-full ">
+  <div>
+    <h2
+      class="flex items-center pb-3 text-xl font-medium tracking-widest text-blue-500 border-b border-gray-200 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        notifications
+      </span>
+      點數不足通知
+    </h2>
+  </div>
+
+  <div class="py-3">
+    <div class="w-full px-6 py-6 my-2 bg-gray-100 rounded-md card">
+      <div class="mb-4">
+        <label for="toogleA" class="flex items-center cursor-pointer">
+          <div class="relative">
+            <input
+              v-model="status"
+              id="toogleA"
+              type="checkbox"
+              class="sr-only"
+            />
+            <div
+              :class="{' bg-blue-500':status,'bg-gray-400':!status }"
+              class="w-10 h-4 rounded-full shadow-inner"
+            ></div>
+            <div
+              :class="{'transform translate-x-full ':status }"
+              class="absolute w-6 h-6 transition bg-white rounded-full shadow dot -left-1 -top-1"
+            ></div>
+          </div>
+          <div class="ml-3 font-medium text-gray-700">
+            {{status_title}}
+          </div>
+        </label>
+      </div>
+      <div class="mb-4">
+        <label class="block mb-1 text-sm"
+          >設定通知條件，當點數低於此數量時進行通知</label
+        >
+        <input
+          v-model="points"
+          class="w-full px-3 py-2 rounded-md"
+          type="text"
+          name="new_password"
+          placeholder="請輸入點數數量"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-center my-6">
+    <button
+      @click="UpdateData"
+      class="px-16 py-4 text-white bg-blue-500 rounded-lg"
+    >
+      儲存
+    </button>
+  </div>
+</div>

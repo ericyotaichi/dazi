@@ -1,0 +1,58 @@
+<div id="SendSms" class="flex-1 w-full ">
+  <CancelCycleDialog ref="CancelCycleDialog" v-on:load-data="LoadData" />
+  <InfoCycleDialog ref="InfoCycleDialog" />
+  <div class="flex items-center justify-between pb-3 border-b border-gray-200">
+    <h2
+      class="flex items-center text-xl font-medium tracking-widest text-blue-500 "
+    >
+      <span class="mr-2 text-2xl material-icons">
+        today
+      </span>
+      週期性簡訊管理
+    </h2>
+  </div>
+  <div class="py-3">
+    <div
+      class="w-full px-6 py-6 my-2 bg-opacity-50 rounded-md shadow-md card bg-gray-50 "
+    >
+      <div class="flex justify-between py-2 text-sm text-blue-500">
+        <p class="pl-4 w-36">發送週期</p>
+        <p class="w-32 pl-4">結束日期</p>
+        <p class="w-20 pl-4">發送數量</p>
+        <p class="flex-1 w-full pl-4">訊息內容</p>
+      </div>
+      <ol v-if="cycle_data.length>0">
+        <li
+          v-for="(item,item_index) in cycle_data"
+          :class="{'bg-gray-100':item_index%2==0,'bg-white':item_index%2!=0}"
+          class="flex items-center justify-between px-3 py-3 transition-all duration-200 ease-in-out hover:bg-blue-100"
+        >
+          <p class="px-1 overflow-x-hidden text-sm w-36">
+            {{GetCycleFormat(item.Type,item.Attr)}}
+          </p>
+          <p class="w-32 px-1 overflow-x-hidden text-sm">{{item.EndDate}}</p>
+          <p class="w-20 px-1 overflow-x-hidden text-sm">
+            {{item.Phone.split(",").length}}
+          </p>
+          <p class="flex-1 w-full px-1 text-sm">
+            {{$GetTextContent(item.Content,40,"..")}}
+          </p>
+          <div class="flex items-center text-xs w-30">
+            <button
+              @click="OpenInfoDialog(item)"
+              class="px-3 py-2 mr-1 text-white bg-blue-500 rounded-md"
+            >
+              詳細
+            </button>
+            <button
+              @click="OpenCancelDialog(item)"
+              class="px-3 py-2 ml-1 text-white bg-red-500 rounded-md"
+            >
+              取消
+            </button>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>

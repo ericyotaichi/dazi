@@ -1,0 +1,55 @@
+<div id="MessageHistory">
+  <v-data-table
+    :headers="headers"
+    :footer-props="footer_props"
+    :items="date_record_data"
+    class="elevation-1"
+    :loading="loading"
+    loading-text="資料讀取中...請稍候"
+  >
+    <template v-slot:top>
+      <v-toolbar flat class="pa-2" style="height: auto">
+        <p class="my-0 text-h6">訊息發送量</p>
+        <v-spacer></v-spacer>
+        <v-menu
+          ref="menu"
+          v-model="date_menu"
+          :close-on-content-click="false"
+          :return-value.sync="SearchDate"
+        >
+          <template v-slot:activator="{ on, attrs }">
+            <v-btn class="" dark v-bind="attrs" v-on="on">
+              {{SearchDate}}
+            </v-btn>
+          </template>
+          <v-date-picker
+            v-model="SearchDate"
+            no-title
+            scrollable
+            locale="zh-tw"
+          >
+            <v-spacer></v-spacer>
+            <v-btn text color="primary" @click="date_menu = false">
+              取消
+            </v-btn>
+            <v-btn text color="primary" @click="$refs.menu.save(SearchDate)">
+              確定
+            </v-btn>
+          </v-date-picker>
+        </v-menu>
+      </v-toolbar>
+    </template>
+
+    <template v-slot:[`item.MemberAccount`]="{ item }">
+      {{GetMember(item).Account}}
+    </template>
+
+    <template v-slot:[`item.MemberName`]="{ item }">
+      {{GetMember(item).Nickname}}
+    </template>
+
+    <template v-slot:no-data>
+      <p class="text-caption mb-0 mt-4">目前沒有資料</p>
+    </template>
+  </v-data-table>
+</div>

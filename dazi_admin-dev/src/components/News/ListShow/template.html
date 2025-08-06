@@ -1,0 +1,40 @@
+<v-container class="product_list px-0">
+  <v-data-table
+    :headers="headers"
+    :items="filter_value"
+    :disable-pagination="true"
+    :hide-default-footer="true"
+    class="elevation-1 pb-10"
+  >
+    <template v-slot:body="props">
+      <draggable v-model="filter_value" tag="tbody" handle=".page__grab-icon">
+        <tr v-for="(item, index) in filter_value" :key="index">
+          <td>
+            <v-icon small class="page__grab-icon">
+              mdi-dots-grid
+            </v-icon>
+          </td>
+          <td>
+            <router-link :to="'/article/'+item.NewsID"
+              >{{ item.Title }}</router-link
+            >
+          </td>
+          <td>
+            {{item.NewTime}}
+          </td>
+          <td>
+            <v-btn @click="$emit('delete-data',item.NewsID)" small color="error"
+              >刪除</v-btn
+            >
+          </td>
+        </tr>
+      </draggable>
+    </template>
+
+    <template v-slot:no-data>
+      <v-btn color="primary">
+        Reset
+      </v-btn>
+    </template>
+  </v-data-table>
+</v-container>

@@ -1,0 +1,76 @@
+<div id="Invoice">
+  <ViewDialog ref="ViewDialog" :member_data="member_data" />
+
+  <v-data-table
+    :headers="headers"
+    :footer-props="footer_props"
+    :items="table_data"
+    class="elevation-1"
+    :loading="loading"
+    loading-text="資料讀取中...請稍候"
+  >
+    <template v-slot:top>
+      <v-toolbar flat class="pa-2" style="height: auto">
+        <v-menu offset-y>
+          <template v-slot:activator="{ on, attrs }">
+            <v-btn
+              color="primary"
+              class="font-weight-black text-h6 py-0"
+              dark
+              text
+              v-bind="attrs"
+              v-on="on"
+            >
+              {{ status_filter | status}}訂單
+              <v-icon> mdi-menu-down </v-icon>
+            </v-btn>
+          </template>
+          <v-list>
+            <v-list-item link @click="status_filter = 'All'">
+              <v-list-item-title>全部</v-list-item-title>
+            </v-list-item>
+            <v-list-item link @click="status_filter = 'Y'">
+              <v-list-item-title>已寄出</v-list-item-title>
+            </v-list-item>
+            <v-list-item link @click="status_filter = 'N'">
+              <v-list-item-title>尚未處理</v-list-item-title>
+            </v-list-item>
+          </v-list>
+        </v-menu>
+        <v-divider class="mx-4" inset vertical></v-divider>
+        <v-text-field
+          class="SearchInput ml-2"
+          label="搜尋"
+          v-model="key_word"
+          prepend-icon="mdi-magnify"
+          hide-details
+          dense
+        ></v-text-field>
+        <v-spacer></v-spacer>
+      </v-toolbar>
+    </template>
+    <template v-slot:[`item.View`]="{ item }">
+      <v-icon class="mr-2" @click="OpenView(item)"> mdi-eye </v-icon>
+    </template>
+    <template v-slot:[`item.Nickname`]="{ item }">
+      {{GetAccountName(item)}}
+    </template>
+    <template v-slot:[`item.Account`]="{ item }">
+      {{GetAccountPhone(item)}}
+    </template>
+    <template v-slot:[`item.InvoiceSend`]="{ item }">
+      <v-select
+        v-model="item.InvoiceSend"
+        item-text="label"
+        item-value="value"
+        :items="status_array"
+        width="100px"
+        @change="UpdateStatus(item,$event)"
+      >
+      </v-select>
+    </template>
+    <template v-slot:no-data>
+      <p class="text-caption mb-0">目前沒有資料</p>
+    </template>
+  </v-data-table>
+</div>

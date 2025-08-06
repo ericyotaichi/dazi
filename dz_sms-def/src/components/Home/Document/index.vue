@@ -1,0 +1,29 @@
+<template src="./template.html"></template>
+
+<script>
+export default {
+  name: "HomeDocument",
+  data() {
+    return {
+      files_data: [
+        {
+          title: "會員註冊",
+          link: process.env.VUE_APP_BASEURL + "doc/註冊教學.pdf"
+        },
+        {
+          title: "自訂罐頭簡訊",
+          link: process.env.VUE_APP_BASEURL + "doc/罐頭訊息教學.pdf"
+        },
+        {
+          title: "點數購買",
+          link: process.env.VUE_APP_BASEURL + "doc/點數購買.pdf"
+        },
+        {
+          title: "進階參數發送",
+          link: process.env.VUE_APP_BASEURL + "doc/進階參數發送.pdf"
+        }
+      ]
+    }
+  }
+}
+</script>

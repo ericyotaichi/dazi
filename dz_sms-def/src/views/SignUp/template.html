@@ -1,0 +1,110 @@
+<div id="SignUp w-full">
+  <dialog />
+
+  <div
+    class="flex flex-col items-center justify-center w-full h-full bg-gray-100 "
+  >
+    <h2 class="mb-10 text-5xl">建立帳號</h2>
+    <div
+      v-if="step==1"
+      class="w-11/12 max-w-full py-8 text-center bg-white sm:max-w-lg sm:w-full sm:py-12 sm:px-14"
+    >
+      <div class="inline-block w-10/12 mb-5 text-left sm:w-auto ">
+        <label class="block mb-1">姓名*</label>
+        <input
+          v-model="name"
+          class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 sm:w-96 "
+          type="text"
+          name="name"
+          placeholder="請輸入您的姓名"
+        />
+        <span class="block w-full text-xs text-red-600"
+          >儲值後 若欲申請退款 需檢附註冊會員本人身分證核實無誤後 予以退款</span
+        >
+      </div>
+      <div class="inline-block w-10/12 mb-5 text-left sm:w-auto ">
+        <label class="block mb-1">電話號碼*</label>
+        <input
+          v-model="account"
+          class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 sm:w-96 "
+          type="text"
+          name="account"
+          placeholder="請輸入登入用之手機號碼"
+        />
+      </div>
+      <div class="inline-block w-10/12 mb-5 text-left sm:w-auto">
+        <label class="block mb-1">密碼*</label>
+        <input
+          v-model="password"
+          class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 sm:w-96"
+          type="password"
+          name="password"
+          placeholder="請輸入新密碼"
+        />
+      </div>
+
+      <div class="inline-block w-10/12 text-left sm:w-auto">
+        <label class="block mb-1">確認新密碼*</label>
+        <input
+          v-model="re_password"
+          class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 sm:w-96"
+          type="password"
+          name="password"
+          placeholder="請再次輸入您的密碼"
+        />
+      </div>
+
+      <div class="block">
+        <p class="mt-5 text-sm text-blue-500">如未收到驗證碼 請洽客服人員</p>
+        <button
+          @click="VerifyForm"
+          class="py-2 mt-5 text-white transition-all duration-300 ease-in-out bg-blue-500 rounded-full hover:bg-blue-400 focus:outline-none px-7"
+        >
+          註冊
+        </button>
+      </div>
+    </div>
+    <div
+      v-else
+      class="w-11/12 max-w-full py-8 text-center bg-white sm:max-w-lg sm:w-full sm:py-12 sm:px-14"
+    >
+      <p class="text-sm">我們已將驗證碼訊息傳送至您的電話號碼</p>
+      <p class="text-sm">請查收訊息後輸入進行驗證</p>
+      <p class="my-4 text-3xl font-black text-blue-500">{{account}}</p>
+      <div class="inline-block w-10/12 mb-5 text-left sm:w-auto ">
+        <label class="block mb-1">驗證碼</label>
+        <input
+          v-model="verity"
+          class="w-full h-12 px-3 border-2 border-gray-200 rounded-md focus:outline-none focus:border-blue-500 sm:w-96 "
+          type="text"
+          name="verify_code"
+          placeholder="請輸入簡訊驗證碼"
+        />
+      </div>
+
+      <p class="text-sm" v-if="count_down!='00:00'">
+        沒有收到？等待{{count_down}}後重新發送驗證碼
+      </p>
+      <a
+        @click="VerifyForm"
+        class="block text-sm text-blue-500 cursor-pointer"
+        v-else
+        >重新發送驗證碼</a
+      >
+      <p class="mt-5 text-sm text-blue-500">如一直未收到驗證碼 請洽客服人員</p>
+      <div class="block">
+        <button
+          @click="VerifyAccount"
+          class="py-2 mt-5 text-white bg-blue-500 rounded-full focus:outline-none px-7"
+        >
+          送出驗證
+        </button>
+      </div>
+    </div>
+    <div
+      class="flex items-center justify-between w-11/12 max-w-full mt-5 text-gray-500 sm:max-w-lg sm:w-full"
+    >
+      <router-link to="/login">登入</router-link>
+    </div>
+  </div>
+</div>
